@@ -181,3 +181,27 @@ section {
         margin: 10px 0 0;
     }
 }
+#Projects ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+#Projects li {
+    background-color: #e3d7c5;
+    color: #204b3b;
+    padding: 15px;
+    border: 1px solid black;
+    border-radius: 8px;
+    flex: 1 1 220px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    #Projects li {
+        flex: 1 1 100%;
+    }
+}
