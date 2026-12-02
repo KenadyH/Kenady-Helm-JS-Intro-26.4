@@ -70,3 +70,29 @@ messageForm.addEventListener("submit", function(event) {
 
     messageForm.reset();
 });
+
+fetch("https://api.github.com/users/KenadyH/repos")
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error("Unable to fetch repositories");
+        }
+        return response.json();
+    })
+    .then(function(data) {
+        const repositories = data;
+        console.log(repositories);
+
+        const projectSection = document.querySelector("#Projects");
+        const projectList = projectSection.querySelector("ul");
+
+        for (let i = 0; i < repositories.length; i++) {
+            const project = document.createElement("li");
+            project.innerText = repositories[i].name;
+            projectList.appendChild(project);
+        }
+    })
+    .catch(function(error) {
+        console.error(error);
+        document.querySelector("#Projects ul").textContent =
+            "Unable to load GitHub repositories.";
+    });
