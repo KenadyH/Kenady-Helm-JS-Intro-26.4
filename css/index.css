@@ -1,179 +1,371 @@
+/* Color palette */
+:root {
+    --lavender: #DCCEF5;
+    --light-green: #D9EBCB;
+    --white: #FFFFFF;
+    --orange: #F5A45D;
+    --dark: #342B40;
+    --purple: #49365E;
+    --background: #F8F7FA;
+}
 
-/* Page colors and font */
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #F3EFE7;
-    color: #171717;
+    background-color: var(--background);
+    color: var(--dark);
     font-family: Arial, sans-serif;
-    margin: 20px;
+    margin: 0;
+    line-height: 1.7;
 }
 
 /* Navigation */
 nav {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
-    padding: 15px;
-    background-color: #214C3B;
-    border: 2px solid black;
+    padding: 20px;
+    background-color: var(--white);
+    border-bottom: 2px solid var(--lavender);
 }
 
 nav a {
-    color: white;
+    color: var(--purple);
     font-weight: bold;
     text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
 }
 
-/* Name */
-h1 {
-    color: #214C3B;
-    font-size: 42px;
-    font-weight: bold;
+nav a:hover {
+    background-color: var(--lavender);
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--lavender),
+        var(--light-green)
+    );
     text-align: center;
-    padding: 20px;
+    padding: 80px 20px;
+    margin: 25px auto;
+    max-width: 1150px;
+    border-radius: 24px;
 }
 
-/* Section headings */
-h2 {
-    color: #214C3B;
-    font-size: 28px;
+.welcome {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 14px;
     font-weight: bold;
 }
 
-/* Sections */
-section {
-    background-color: white;
-    border: 2px solid black;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 20px 0;
+h1 {
+    font-size: 56px;
+    color: var(--purple);
+    margin: 10px 0;
 }
 
-/* Experience layout */
+.subtitle {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--orange);
+    color: var(--dark);
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-button:hover {
+    background-color: #ED9140;
+}
+
+/* Section containers */
+section {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 35px;
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    color: var(--purple);
+    font-size: 28px;
+    margin-top: 0;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--orange);
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+/* About section */
+#About {
+    background-color: var(--light-green);
+}
+
+#About p {
+    font-size: 18px;
+    max-width: 850px;
+}
+
+
+/* Compact experience cards */
 #Experience ul {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    align-items: start;
     gap: 15px;
-    padding: 0;
-    list-style: none;
 }
 
 #Experience li {
-    background-color: #E5D6C5;
-    border: 1px solid black;
-    border-radius: 8px;
-    padding: 15px;
-    flex: 1 1 200px;
+    padding: 16px 20px;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
-/* Connect layout */
-#Connect ul {
-    display: flex;
-    gap: 20px;
-    padding: 0;
-    list-style: none;
-    flex-wrap: wrap;
+@media (max-width: 600px) {
+    #Experience ul {
+        grid-template-columns: 1fr;
+    }
 }
-
-#Connect a {
-    display: inline-block;
-    background-color: #214C3B;
-    color: white;
-    padding: 12px 20px;
-    border: 2px solid black;
-    border-radius: 8px;
-    text-decoration: none;
-}
-
-#Connect a:hover {
-    background-color: #8B6348;
-}
-
-
-
-/* Skills layout */
+/* Skills */
 #Skills ul {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    padding: 0;
     list-style: none;
+    padding: 0;
 }
 
 #Skills li {
-    background-color: #E5D6C5;
-    border: 1px solid black;
-    border-radius: 8px;
-    padding: 12px 18px;
+    background-color: var(--lavender);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+#Skills li:nth-child(even) {
+    background-color: var(--light-green);
+}
+
+/* Project cards */
+#Projects ul {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+#Projects li {
+    background-color: var(--white);
+    border: 2px solid var(--lavender);
+    border-top: 8px solid var(--lavender);
+    border-radius: 15px;
+    padding: 30px 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+#Projects li:nth-child(even) {
+    border-top-color: var(--light-green);
+}
+
+#Projects li:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+}
+
+/* Connect section */
+#Connect {
+    background-color: var(--light-green);
+}
+
+#Connect ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+#Connect a {
+    display: inline-block;
+    background-color: var(--purple);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+#Connect a:hover {
+    background-color: var(--orange);
+    color: var(--dark);
 }
 
 /* Message form */
+#LeaveMessage {
+    background-color: var(--lavender);
+}
+
 #LeaveMessage form {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    max-width: 700px;
+    margin: auto;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 15px;
 }
 
 #LeaveMessage label {
     font-weight: bold;
-    color: #214C3B;
+    color: var(--purple);
 }
 
 #LeaveMessage input,
 #LeaveMessage textarea {
-    padding: 12px;
+    width: 100%;
+    padding: 14px;
     font-size: 16px;
-    border: 2px solid black;
-    border-radius: 8px;
-    background-color: #F3EFE7;
+    font-family: inherit;
+    border: 2px solid var(--lavender);
+    border-radius: 10px;
+    background-color: var(--background);
 }
 
 #LeaveMessage textarea {
-    min-height: 100px;
+    min-height: 130px;
+    resize: vertical;
 }
 
-/* Message buttons */
+#LeaveMessage input:focus,
+#LeaveMessage textarea:focus {
+    outline: 2px solid var(--purple);
+}
+
+/* Buttons */
 #LeaveMessage button,
 #messages button {
-    background-color: #214C3B;
-    color: white;
-    border: 2px solid black;
-    border-radius: 8px;
-    padding: 12px 20px;
+    background-color: var(--orange);
+    color: var(--dark);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 25px;
     font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
 }
 
 #LeaveMessage button:hover,
 #messages button:hover {
-    background-color: #8B6348;
+    background-color: #ED9140;
 }
 
 /* Submitted messages */
+#messages ul {
+    display: grid;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
 #messages li {
-    background-color: #E5D6C5;
-    border: 1px solid black;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 10px;
+    background-color: var(--light-green);
+    border-radius: 12px;
+    padding: 20px;
     overflow-wrap: anywhere;
 }
 
 #messages a {
-    color: #214C3B;
+    color: var(--purple);
     font-weight: bold;
 }
 
 #messages button {
-    margin-left: 10px;
+    margin: 10px;
 }
 
-/* Mobile layout */
+/* Footer */
+footer {
+    background-color: var(--purple);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* Tablet and mobile layouts */
+@media (max-width: 1200px) {
+    section,
+    .hero {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
 @media (max-width: 600px) {
-    #LeaveMessage input,
-    #LeaveMessage textarea,
-    #LeaveMessage button {
-        width: 100%;
-        box-sizing: border-box;
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+    }
+
+    section {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    #Experience ul,
+    #Projects ul {
+        grid-template-columns: 1fr;
+    }
+
+    #LeaveMessage form {
+        padding: 15px;
     }
 
     #messages button {
@@ -181,31 +373,69 @@ section {
         margin: 10px 0 0;
     }
 }
-#Projects ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    list-style: none;
-    padding: 0;
-}
 
-#Projects li {
-    background-color: #e3d7c5;
-    color: #204b3b;
-    padding: 15px;
-    border: 1px solid black;
-    border-radius: 8px;
-    flex: 1 1 220px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
 
+/* Improved mobile navigation */
 @media (max-width: 600px) {
-    #Projects li {
-        flex: 1 1 100%;
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 15px;
+    }
+
+    nav a {
+        background-color: var(--lavender);
+        text-align: center;
+        font-size: 14px;
+        padding: 12px 5px;
+        border-radius: 10px;
+    }
+
+    nav a:last-child {
+        grid-column: 1 / -1;
+        background-color: var(--orange);
     }
 }
 
-nav li {
-    list-style: none;
+#Projects a {
+    display: block;
+    color: var(--purple);
+    text-decoration: none;
+}
+
+#Projects a:hover {
+    text-decoration: underline;
+}
+
+#Projects li {
+    padding: 20px;
+}
+
+
+
+/* Clickable project cards */
+#Projects li {
+    padding: 0;
+    display: flex;
+}
+
+#Projects a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px;
+    color: var(--purple);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#Projects a::after {
+    content: "↗";
+    margin-left: 10px;
+}
+
+#Projects li:hover {
+    background-color: var(--lavender);
 }

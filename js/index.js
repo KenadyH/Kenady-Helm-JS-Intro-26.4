@@ -71,6 +71,7 @@ messageForm.addEventListener("submit", function(event) {
     messageForm.reset();
 });
 
+// Fetch GitHub repositories
 fetch("https://api.github.com/users/KenadyH/repos")
     .then(function(response) {
         if (!response.ok) {
@@ -79,15 +80,41 @@ fetch("https://api.github.com/users/KenadyH/repos")
         return response.json();
     })
     .then(function(data) {
-        const repositories = data;
-        console.log(repositories);
+
+        // Hide unwanted repositories
+        const repositories = data.filter(function(repo) {
+            return repo.name !== "GOAT-PROJECT" &&
+                   repo.name !== "Kenady-Portfolio";
+        });
 
         const projectSection = document.querySelector("#Projects");
         const projectList = projectSection.querySelector("ul");
 
+        projectList.innerHTML = "";
+
+        // Create clickable project cards
         for (let i = 0; i < repositories.length; i++) {
             const project = document.createElement("li");
-            project.innerText = repositories[i].name;
+            const projectLink = document.createElement("a");
+
+           if (repositories[i].name === "BCCA-GOAT-PROJECT") {
+    projectLink.textContent = "GOAT Project";
+} else if (repositories[i].name === "style-board") {
+    projectLink.textContent = "Style Board";
+} else if (repositories[i].name === "DICE-GAME") {
+    projectLink.textContent = "Dice Game";
+} else if (repositories[i].name === "Weather-App-master") {
+    projectLink.textContent = "Weather App";
+} else if (repositories[i].name === "Kenady-Helm-JS-Intro-26.4") {
+    projectLink.textContent = "Code the Dream Portfolio";
+} else {
+    projectLink.textContent = repositories[i].name;
+}
+            projectLink.href = repositories[i].html_url;
+            projectLink.target = "_blank";
+            projectLink.rel = "noopener noreferrer";
+
+            project.appendChild(projectLink);
             projectList.appendChild(project);
         }
     })

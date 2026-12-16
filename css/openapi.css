@@ -1,114 +1,237 @@
+/* Color palette */
+:root {
+    --lavender: #DCCEF5;
+    --light-green: #D9EBCB;
+    --orange: #F5A45D;
+    --purple: #49365E;
+    --dark: #342B40;
+    --white: #FFFFFF;
+    --background: #F8F7FA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f2eee5;
-    color: #204b3b;
+    background-color: var(--background);
+    color: var(--dark);
+    line-height: 1.6;
 }
 
+/* Navigation */
 nav {
-    background-color: #204b3b;
+    background-color: var(--white);
     padding: 20px;
+    border-bottom: 2px solid var(--lavender);
 }
 
 nav ul {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 20px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 nav a {
-    color: white;
+    color: var(--purple);
     text-decoration: none;
     font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 8px;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    background-color: var(--lavender);
 }
 
+/* Header */
 header {
+    background: linear-gradient(
+        120deg,
+        var(--lavender),
+        var(--light-green)
+    );
     text-align: center;
-    padding: 40px 20px;
+    padding: 45px 20px;
+    max-width: 1100px;
+    margin: 25px auto;
+    border-radius: 24px;
 }
 
 h1 {
-    font-size: 40px;
-    margin-bottom: 15px;
+    color: var(--purple);
+    font-size: 48px;
+    margin: 0;
 }
 
+header p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+/* Main content */
 main {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
     padding: 20px;
 }
 
+/* Button container */
 #Controls {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
+/* Buttons */
 button {
-    background-color: #204b3b;
-    color: white;
+    background-color: var(--orange);
+    color: var(--dark);
     padding: 15px 25px;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#breedsButton {
+    background-color: var(--light-green);
 }
 
 button:hover {
-    background-color: #356b55;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
+/* Results container */
 #Results {
     text-align: center;
-    margin-top: 30px;
+    background-color: var(--white);
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
+h2 {
+    color: var(--purple);
+    font-size: 28px;
+    margin-top: 0;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--orange);
+    margin: 10px auto;
+    border-radius: 5px;
+}
+
+/* Dog breed cards */
 #dogData ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(
+        auto-fit, minmax(140px, 1fr)
+    );
+    gap: 12px;
     list-style: none;
     padding: 0;
 }
 
 #dogData li {
-    background-color: #e3d7c5;
-    padding: 15px;
-    border: 1px solid #204b3b;
-    border-radius: 8px;
+    background-color: var(--lavender);
+    color: var(--dark);
+    padding: 14px 10px;
+    border-radius: 12px;
     text-transform: capitalize;
     font-weight: bold;
     overflow-wrap: anywhere;
+    border-left: 4px solid var(--orange);
 }
 
+#dogData li:nth-child(even) {
+    background-color: var(--light-green);
+}
+
+/* Dog photos */
 #dogData img {
     width: 100%;
     max-width: 500px;
     height: auto;
-    border-radius: 12px;
-    border: 3px solid #204b3b;
+    border-radius: 18px;
+    border: 5px solid var(--lavender);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
+/* Error messages */
 #errorMessage {
     color: darkred;
     font-weight: bold;
 }
 
+/* Tablet layout */
+@media (max-width: 1150px) {
+    header {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 30px 15px;
+    }
+
     h1 {
-        font-size: 30px;
+        font-size: 34px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 15px;
     }
 
     button {
         width: 100%;
+    }
+
+    #Controls,
+    #Results {
+        padding: 15px;
+    }
+
+    #dogData ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #dogData li {
+        font-size: 14px;
     }
 }
