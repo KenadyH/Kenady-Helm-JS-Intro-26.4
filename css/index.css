@@ -134,11 +134,14 @@ h2::after {
 
 /* Compact experience cards */
 #Experience ul {
+    display: grid;
     grid-template-columns: repeat(
         auto-fit, minmax(240px, 1fr)
     );
     align-items: start;
     gap: 15px;
+    list-style: none;
+    padding: 0;
 }
 
 #Experience li {
@@ -188,7 +191,8 @@ h2::after {
     border: 2px solid var(--lavender);
     border-top: 8px solid var(--lavender);
     border-radius: 15px;
-    padding: 30px 20px;
+    padding: 0;
+    display: flex;
     font-weight: bold;
     overflow-wrap: anywhere;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
@@ -202,6 +206,7 @@ h2::after {
 #Projects li:hover {
     transform: translateY(-5px);
     border-color: var(--orange);
+    background-color: var(--lavender);
 }
 
 /* Connect section */
@@ -398,28 +403,7 @@ footer {
     }
 }
 
-#Projects a {
-    display: block;
-    color: var(--purple);
-    text-decoration: none;
-}
-
-#Projects a:hover {
-    text-decoration: underline;
-}
-
-#Projects li {
-    padding: 20px;
-}
-
-
-
 /* Clickable project cards */
-#Projects li {
-    padding: 0;
-    display: flex;
-}
-
 #Projects a {
     display: flex;
     align-items: center;
@@ -436,6 +420,6 @@ footer {
     margin-left: 10px;
 }
 
-#Projects li:hover {
-    background-color: var(--lavender);
+#Projects a:hover {
+    text-decoration: underline;
 }
